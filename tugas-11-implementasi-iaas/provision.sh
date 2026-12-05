@@ -2,7 +2,7 @@
 # Tugas 11 - Script Otomasi Perusahaan
 #
 # Pilih SATU skenario di bawah (atau buat versi kalian sendiri, jelaskan di README.md):
-#   1. Backup otomatis terjadwal
+#   1. Backup otomatis terjadwal # Kami memilih ini
 #   2. Log rotation & cleanup
 #   3. Health check periodik
 #
@@ -10,40 +10,49 @@
 
 set -euo pipefail
 
-LOG_FILE="/opt/provision/provision.log"
+LOG_FILE="/var/log/otomasi.log"
+SOURCE_DIR="/data/mau_dibackup"
+BACKUP_DIR="/data/tempat_backup"
+BACKUP_SCRIPT="/opt/provision/backup.sh"
+
+mkdir -p "$(dirname "$LOG_FILE")"
+touch "$LOG_FILE"
+mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
 
 log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
 }
-
 log "Provisioning dimulai - simulasi VM baru menyala"
 
-# TODO 1: implementasikan skenario otomasi yang kalian pilih di sini.
-# Contoh skenario Backup:
-#   SOURCE_DIR="/data/penting"
-#   BACKUP_DIR="/data/backup"
-#   mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
-#   cp -r "$SOURCE_DIR"/* "$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S)/" 2>/dev/null || true
-#   log "Backup selesai ke $BACKUP_DIR"
-#
-# Contoh skenario Log Rotation:
-#   LOG_DIR="/var/log/aplikasi"
-#   find "$LOG_DIR" -type f -mtime +7 -exec rm {} \;
-#   log "Log lebih dari 7 hari dibersihkan"
-#
-# Contoh skenario Health Check:
-#   while true; do
-#     if ! curl -sf http://localhost:8000/health > /dev/null; then
-#       log "PERINGATAN: service tidak merespons!"
-#     else
-#       log "Service sehat"
-#     fi
-#     sleep 30
-#   done
+if [ ! -f "$SOURCE_DIR/data_penting.txt" ]; then
+    echo "ID:01 | Voucher FoodGo | rp10000" > "$SOURCE_DIR/data_penting.txt"
+    echo "app_env=production" > "$SOURCE_DIR/konfigurasi.conf"
+    log "Data contoh awal berhasil dibuat di $SOURCE_DIR"
+fi
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+cat << 'EOF' > "$BACKUP_SCRIPT"
+#!/bin/bash
+TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+DEST="/data/tempat_backup/backup-$(date '+%Y%m%d-%H%M%S')"
+mkdir -p "$DEST"
 
-log "Provisioning selesai"
+if rsync -a /data/mau_dibackup/ "$DEST/"; then
+    echo "$TIMESTAMP - [CRON] Backup berhasil ke $DEST" >> /var/log/otomasi.log
+else 
+    echo "$TIMESTAMP - [CRON] Gagal backup ke $DEST" >> /var/log/otomasi.log
+fi
+EOF
+
+chmod +x "$BACKUP_SCRIPT"
+log "Script backup dibuat di $BACKUP_SCRIPT"
+
+echo "* * * * * $BACKUP_SCRIPT" | crontab -
+log "Cronjob terdaftar: backup otomatis setiap 1 menit"
+
+"$BACKUP_SCRIPT"
+
+service cron start
+log "Cron aktif, Provisioning selesai"
 
 # Jaga container tetap hidup agar bisa diamati (hapus baris ini jika skenario
 # kalian memang dimaksudkan untuk exit setelah selesai, mis. one-shot backup).
