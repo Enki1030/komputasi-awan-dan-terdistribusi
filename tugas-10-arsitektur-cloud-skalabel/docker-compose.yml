@@ -1,27 +1,33 @@
-version: "3.8"
-
 services:
   app1:
     build: ./app
     environment:
       - INSTANCE_ID=app1
       - PORT=8000
+    restart: unless-stopped
 
   app2:
     build: ./app
     environment:
       - INSTANCE_ID=app2
       - PORT=8000
+    restart: unless-stopped
 
   app3:
     build: ./app
     environment:
       - INSTANCE_ID=app3
       - PORT=8000
+    restart: unless-stopped
 
-  # TODO: jika kalian melakukan simulasi scale-up (langkah 5 di README),
-  # tambahkan service "app4" di sini dengan pola yang sama, lalu tambahkan
-  # "server app4:8000;" ke upstream block di nginx/nginx.conf.
+  # langkah 5 README: aktifkan dengan menghapus komentar
+  # dan tambahkan "server app4:8000;" ke upstream di nginx/nginx.conf.
+  # app4:
+  #   build: ./app
+  #   environment:
+  #     - INSTANCE_ID=app4
+  #     - PORT=8000
+  #   restart: unless-stopped
 
   nginx:
     image: nginx:alpine
@@ -33,3 +39,4 @@ services:
       - app1
       - app2
       - app3
+    restart: unless-stopped

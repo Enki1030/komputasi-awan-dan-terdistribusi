@@ -15,4 +15,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 2026-12-05 | Gemini | jenis backup itu ada apa aja dan jelaskan perbedaanya | Menjelaskan perbedaan pola eksekusi one-shot, scheduled (cron), dan continuous loop, juga menjelaskan perbedaan full backup dan incremental | menambah pengetahuan dasar untuk skenario backup di provision.sh menggunakan cron terjadwal tiap menit dan tetap menjaga container hidup. |
