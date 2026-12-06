@@ -59,6 +59,30 @@ Dalam pembagian tanggung jawab (*Shared Responsibility Model*) di IaaS, batas pe
 
 Karena FoodGo butuh kebebasan mengatur OS Linux dan menjadwalkan skrip internalnya sendiri dengan biaya seminimal mungkin, arsitektur yang dipakai di sini adalah IaaS.
 
+### 2. Perbedaan Docker Container vs VM Sungguhan & Keterbatasan Simulasi
+
+ Pada tugas ini Docker dipakai untuk mensimulasikan "**VM Linux kustom**", namun secara arsitektur `Docker container` dan `Virtual Machine (VM)` bekerja dengan cara yang berbeda:
+
+**A. Isolasi Kernel:**
+`Docker Container`: Merupakan shared kernel yaitu seluruh container berbagi satu kernel milik OS Laptop kita, yang diisolasi hanya proses, filesystem , dan jaringan lewat. `VM Sungguhan`: Mengisolasi penuh, tiap VM menjalankan OS dan kernel sendiri.
+
+**B. Overhead & Waktu Startup:**
+`Docker Container`: Sangat ringan (ukuran *image* ratusan MB, hanya proses aplikasi yang berjalan) dan menyala dalam hitungan **detik**. `VM Sungguhan`: Lebih berat karena harus memuat seluruh OS dan kernel terpisah (butuh alokasi RAM/CPU/disk tetap) serta waktu **booting** lebih lama (beberapa menit).
+
+**C. Manajemen Layanan Sistem:**
+`Docker Container`: Tidak menjalankan init system penuh (`systemd`) secara bawaan; pada `provision.sh`, layanan `cron` harus dinyalakan manual (`service cron start`) dan container ditahan tetap hidup dengan `tail -f /dev/null`. `VM Sungguhan`: Memiliki proses `init`/`systemd` penuh sejak booting, jadi layanan latar belakang seperti `cron` atau `rsyslog` otomatis berjalan seperti server fisik.
+
+**Use Case Ideal:**
+- `Docker Container`: Cocok untuk *microservices*, CI/CD, API/web app yang portabel.
+- `VM Sungguhan`: Cocok untuk beban kerja yang butuh isolasi keamanan ketat, aplikasi *legacy*, atau server yang butuh konfigurasi OS/kernel khusus.
+
+**Kapan Simulasi Docker Tidak Bisa Menggantikan VM Asli?**
+Simulasi Docker tidak lagi memungkinkan untuk menangani IaaS sungguhan pada kasus seperti berikut ini:
+1. **Kebutuhan Kernel Custom:** Karena container berbagi kernel dengan host, skrip di dalam container tidak bisa mengganti jenis kernel, memuat modul kernel sendiri (seperti modul *filesystem*).
+2. **Perbedaan OS antara Host dan Guest:** Jika perusahaan butuh menjalankan server Linux di atas host Windows (atau sebaliknya) secara murni, Docker tidak bisa melakukannya, berbeda dengan VM yang bebas menjalankan OS apa pun selama didukung *hypervisor*.
+3. **Isolasi Keamanan Multi-Tenant yang Ketat:** Pada skenario IaaS publik atau sistem yang memproses data sensitif dari banyak pihak, celah keamanan pada kernel di satu container bisa berdampak ke host dan container lain, sedangkan VM terisolasi penuh oleh *hypervisor*.
+4. **Otomasi Infrastruktur yang Bergantung pada `systemd` / Perangkat Keras:** Aplikasi atau skrip admin yang mengandalkan unit `systemd`, manajemen partisi disk fisik tidak dapat disimulasikan secara penuh di dalam docker container standar.
+
 ## Struktur Submission
 
 ```
