@@ -1,7 +1,4 @@
-# Bukti Eksekusi — Tugas 11 (Implementasi IaaS)
-
-Folder ini berisi bukti nyata bahwa image Docker berhasil dibangun dan otomasi
-backup terjadwal benar-benar berjalan di dalam container.
+# Bukti Eksekusi
 
 ## File bukti
 
@@ -20,7 +17,7 @@ backup terjadwal benar-benar berjalan di dalam container.
 | `screenshot-tanpa-cron.png` | Render visual dari `docker-exec-tanpa-cron.txt`. |
 | `screenshot-docker-ps.png` | Render visual dari `docker-ps.txt`. |
 
-## Perintah utama yang dipakai
+## Perintah yang dipakai
 
 ```bash
 docker build -t foodgo-custom-vm .
@@ -33,7 +30,7 @@ docker exec foodgo-custom-vm ls -la /data/mau_dibackup /data/tempat_backup
 docker exec foodgo-custom-vm cat /var/log/otomasi.log
 ```
 
-## Catatan lintas OS (Windows → Linux)
+## Catatan lintas OS (Windows ke Linux)
 
 - `provision.sh` semula memiliki line ending **CRLF**. Di Linux, shebang menjadi
   `#!/bin/bash\r` sehingga muncul error `bad interpreter: /bin/bash^M`.

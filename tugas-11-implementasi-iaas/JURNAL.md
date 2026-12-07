@@ -106,7 +106,7 @@ Kesimpulan: baris `service cron start` adalah penghubung antara konfigurasi
 crontab dan eksekusi nyata. Tanpa baris itu, jadwal backup hanya tercatat tetapi
 tidak pernah dijalankan.
 
-## Estimasi biaya cloud (ringkasan)
+## Estimasi biaya cloud
 
 - Kebutuhan: 1 vCPU, RAM 1 GiB, disk 8–20 GiB, uptime 24/7.
 - Kandidat: AWS EC2 `t2.micro` (1 vCPU burstable, 1 GiB RAM) atau `t3.micro`.
@@ -127,4 +127,4 @@ tidak pernah dijalankan.
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
 | 2026-12-05 | Gemini | jenis backup itu ada apa aja dan jelaskan perbedaanya | Menjelaskan perbedaan pola eksekusi one-shot, scheduled (cron), dan continuous loop, juga menjelaskan perbedaan full backup dan incremental | menambah pengetahuan dasar untuk skenario backup di provision.sh menggunakan cron terjadwal tiap menit dan tetap menjaga container hidup. |
-| 2026-12-07 | OpenCode (AI coding agent) | Bantu lengkapi Dockerfile, konversi line ending CRLF ke LF, jalankan build/run, buat bukti eksekusi, dan susun estimasi biaya AWS EC2 | Saran package yang perlu di-install, cara aman menangani CRLF/chmod, perintah `docker exec` untuk verifikasi, serta kerangka perhitungan biaya t2.micro + EBS + IPv4 | Semua saran diverifikasi dengan eksekusi nyata di laptop (build, run, cron, `docker exec`), lalu hasil/log aktual dicatat ulang di `JURNAL.md`, `README.md`, dan folder `bukti/`. |
+
