@@ -63,3 +63,37 @@ tugas-11-implementasi-iaas/
 Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — lihat [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Boleh bertanya opsi skenario otomasi apa saja yang umum dipakai; **tidak boleh** meminta AI menuliskan isi `provision.sh` atau `Dockerfile` secara lengkap. Catat pemakaian AI di "Log Penggunaan AI" pada `JURNAL.md`.
 
 - `JURNAL.md` wajib menjelaskan fungsi tiap bagian `provision.sh` yang kalian tulis, termasuk apa yang terjadi jika salah satu baris dihapus (coba sendiri dan catat hasilnya).
+
+## Analisis
+
+### 3. Estimasi Spesifikasi dan Biaya Bulanan di Cloud (AWS EC2)
+
+Skenario yang dipilih adalah **backup otomatis terjadwal** menggunakan `cron` + `rsync`. Beban kerjanya ringan: satu proses `cron`, penyalinan file kecil setiap menit, dan penulisan log. Kebutuhan minimum yang realistis untuk "VM" ini adalah:
+
+| Kebutuhan | Estimasi |
+|---|---|
+| CPU | 1 vCPU (cukup untuk `cron` + `rsync`) |
+| RAM | 1 GiB |
+| Disk | 8–20 GiB (OS Ubuntu + data backup) |
+| Jaringan | Rendah; tidak ada trafik publik selain SSH/administrasi |
+| Uptime | 24/7 agar backup terjadwal tidak terlewat |
+
+Instance **AWS EC2 t2.micro** (1 vCPU burstable, 1 GiB RAM) sudah memenuhi kebutuhan tersebut. Alternatif yang sedikit lebih modern adalah **t3.micro** (2 vCPU burstable, 1 GiB RAM) dengan harga yang hampir sama.
+
+Estimasi biaya on-demand di region `us-east-1`, Linux, 730 jam/bulan, **setelah melewati batas Free Tier**:
+
+| Komponen | Spesifikasi | Harga satuan (perkiraan) | Biaya/bulan |
+|---|---|---:|---:|
+| EC2 t2.micro | 1 vCPU, 1 GiB RAM, 730 jam | US$0,0116/jam | US$8,47 |
+| EBS gp3 | 8 GiB volume root | US$0,08/GB-bulan | US$0,64 |
+| Public IPv4 | 1 alamat, 730 jam | US$0,005/jam | US$3,65 |
+| Data transfer keluar | ±10 GB/bulan (masih di bawah 100 GB gratis) | US$0,09/GB setelah 100 GB | US$0,00 |
+| **Total** | | | **± US$12,76/bulan** |
+
+Dengan kurs kasar Rp16.000/US$, totalnya sekitar **Rp204.000/bulan** (belum termasuk pajak, snapshot tambahan, atau biaya lain). Jika memakai `t3.micro`, biaya compute turun menjadi ±US$7,59/bulan sehingga totalnya sekitar **US$11,88/bulan**.
+
+Catatan:
+
+- Selama masih di dalam kuota **Free Tier** (umumnya 750 jam `t2.micro`/`t3.micro` per bulan untuk 12 bulan pertama, 30 GB EBS, dan 100 GB data transfer keluar), komponen compute/EBS bisa menjadi US$0. Namun **setelah kuota habis atau masa Free Tier berakhir**, tarif di atas berlaku.
+- Jika VM hanya dinyalakan pada jam kerja (mis. 8 jam × 22 hari = 176 jam/bulan), biaya compute turun menjadi ±US$2,04/bulan, tetapi volume EBS tetap ditagih karena data harus disimpan.
+- Harga AWS dapat berubah. Angka ini adalah estimasi kasar untuk perbandingan; verifikasi akhir sebaiknya memakai **AWS Pricing Calculator** dengan region dan skema Free Tier akun masing-masing.

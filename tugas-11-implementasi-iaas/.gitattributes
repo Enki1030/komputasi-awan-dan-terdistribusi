@@ -1,0 +1,3 @@
+# Pastikan script shell & Dockerfile selalu memakai LF saat checkout di Windows/Linux.
+*.sh text eol=lf
+Dockerfile text eol=lf
