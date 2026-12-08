@@ -122,7 +122,7 @@ tidak pernah dijalankan.
 
 
 ## Bukti Kerja Kelompok
-![Bukti](bukti/Kerja kelompok.jpeg)
+![Bukti](tugas-11-implementasi-iaas/bukti/Kerja kelompok.jpeg)
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
