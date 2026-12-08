@@ -120,11 +120,6 @@ tidak pernah dijalankan.
   atas berlaku setelah kuota/masa Free Tier berakhir. Perhitungan lengkap ada
   di `README.md` poin 3.
 
-
-## Bukti Kerja Kelompok
-
-![](../tugas-11-implementasi-iaas/bukti/Kerja kelompok.jpeg
-
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
