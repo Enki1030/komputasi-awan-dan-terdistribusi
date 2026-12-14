@@ -38,6 +38,73 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 ## Hasil Analisis
 
+### 1. Link Aplikasi Aktif dan Screenshot
+
+- Aplikasi: https://foodgo-paas-w12-kelompok-jadwalkan.onrender.com/
+- Health check: https://foodgo-paas-w12-kelompok-jadwalkan.onrender.com/health
+
+> Aplikasi memakai *free instance* Render yang tidur jika tidak ada trafik. Akses pertama bisa memakan waktu sampai sekitar 50 detik.
+
+**Halaman utama (`/`)**
+
+![Halaman utama aplikasi di Render](bukti/Bukti%20Tampilan%20Live.jpeg)
+
+**Endpoint `/health`**
+
+![Respons endpoint health](bukti/Health.jpeg)
+
+**Dashboard Render (status Live)**
+
+![Dashboard Render](bukti/Bukti%20Render%20Live.jpeg)
+
+**Log build**
+
+![Log build Render](bukti/Log%20Build.jpeg)
+
+**Akses dari HP (perangkat berbeda)**
+
+![Halaman utama aplikasi dibuka dari HP](bukti/Bukti%20Akses%20dari%20HP.jpeg)
+
+![Endpoint health dibuka dari HP](bukti/Bukti%20Akses%20Health%20dari%20HP.jpeg)
+
+**Konfigurasi di dashboard Render**
+
+![Settings General: nama service dan region](bukti/Bukti%20Settings%20General.jpeg)
+
+![Settings Build: source, branch, root directory, build command](bukti/Bukti%20Settings%20Build.jpeg)
+
+![Settings Deploy: start command dan auto-deploy](bukti/Bukti%20Settings%20Deploy.jpeg)
+
+![Settings Health Checks: path /health](bukti/Bukti%20Settings%20Health%20Check.jpeg)
+
+### 2. Tanggung Jawab Kami vs Tanggung Jawab Platform (Shared Responsibility)
+
+| Lapisan / pekerjaan | PaaS (Render, tugas ini) | Jika IaaS (seperti Tugas 11) |
+|---|---|---|
+| Perangkat keras, jaringan fisik, virtualisasi | Platform | Penyedia cloud |
+| Sistem operasi dan *patching* keamanan | Platform | Kami |
+| Instalasi runtime Python | Platform (kami hanya bisa memilih versinya) | Kami |
+| Instalasi dependensi aplikasi | Bersama: kami menulis `requirements.txt` dan *build command*, platform menjalankannya | Kami |
+| Web server aplikasi (`gunicorn`) | Bersama: kami mencantumkannya dan mengisi *start command*, platform menjalankan prosesnya | Kami |
+| *Reverse proxy*, sertifikat TLS/HTTPS, domain publik | Platform | Kami |
+| Port dan akses dari internet | Bersama: platform memberi `PORT`, aplikasi kami harus mendengarkan di port itu | Kami |
+| Pemantauan kesehatan | Bersama: kami membuat `/health`, platform memanggilnya berkala | Kami |
+| Kode aplikasi | Kami | Kami |
+| Data, rahasia, dan akses akun | Kami | Kami |
+
+Semakin ke arah PaaS, semakin banyak lapisan bawah yang berpindah ke platform. Kode, data, dan keamanan akun tetap menjadi tanggung jawab kami di kedua model.
+
+### Apa Saja yang Tidak Perlu Kami Urus Dibanding IaaS?
+
+1. **OS dan patching.** Di Tugas 11 kami memilih `ubuntu:22.04` dan memasang paket sendiri lewat `apt-get` di `Dockerfile`. Di Render kami tidak menulis `Dockerfile` dan tidak menyentuh OS sama sekali.
+2. **Instalasi Python.** Render memasang Python otomatis. Log build menunjukkan versi bawaan 3.14.10 karena kami tidak menentukan versi. Konsekuensinya, versi bawaan bukan kami yang mengendalikan, sehingga untuk produksi sebaiknya versinya dikunci.
+3. **Konfigurasi web server.** Kami tidak memasang atau mengatur *reverse proxy* seperti Nginx. Cukup mengisi *start command* `gunicorn app:app`.
+4. **HTTPS.** Aplikasi langsung dapat diakses lewat `https://` di subdomain `onrender.com` tanpa kami membuat atau memperpanjang sertifikat.
+5. **Port dan firewall.** Kami tidak membuka port atau membuat aturan firewall.
+6. **Menjaga proses tetap hidup.** Di Tugas 11 kami menyalakan `cron` manual dan menahan container dengan `tail -f /dev/null`. Di Render, platform yang menjalankan proses aplikasi.
+
+Harga dari kemudahan ini adalah kendali yang lebih sedikit: *free instance* bisa tidur saat tidak ada trafik, dan kami tidak bisa memasang paket tingkat OS (lihat poin 3).
+
 ### 3. Bagaimana Jika Aplikasi Butuh Library Sistem Operasi Khusus?
 
 Pada platform PaaS standar (seperti Render atau PythonAnywhere), pengguna hanya memiliki kendali penuh di lapisan aplikasi—misalnya menginstal library Python lewat `pip install -r requirements.txt`. Pengguna **tidak memiliki akses `root` (`sudo`)** untuk memodifikasi sistem operasi dasar maupun menjalankan perintah tingkat sistem seperti `apt-get install`.
@@ -48,8 +115,16 @@ Pada platform PaaS standar (seperti Render atau PythonAnywhere), pengguna hanya 
 **Kapan IaaS atau Kontainer Custom (Tugas 11) Lebih Tepat Dibanding PaaS?**
 Pendekatan **IaaS** (VM penuh) atau **kontainer custom dengan `Dockerfile`** jauh lebih tepat digunakan pada kondisi berikut:
 1. **Membutuhkan instalasi paket atau driver tingkat OS:** Aplikasi wajib menginstal paket melalui *package manager* sistem (`apt`/`yum`), menyetel variabel lingkungan sistem, atau memasang *driver* pihak ketiga yang tidak disediakan secara bawaan oleh runtime PaaS.
-2. **Mengunci versi OS atau *kernel* tertentu:** Aplikasi memakai *legacy code* atau library sensitif yang hanya berjalan stabil pada versi distro Linux, `glibc`, atau konfigurasi modul *kernel* spesifik (untuk kasus modifikasi modul kernel, VM IaaS penuh wajib dipilih dibanding kontainer).
-3. **Menjalankan *daemon* atau layanan latar belakang tambahan:** Aplikasi butuh menjalankan beberapa proses sistem sekaligus di dalam satu mesin (misalnya menggabungkan aplikasi web dengan `cron` job sistem atau *worker* khusus) serta membutuhkan penyimpanan disk lokal yang persisten, mengingat sistem file pada PaaS umumnya bersifat sementara (*ephemeral*).
+2. **Mengunci versi OS atau kernel tertentu:** Aplikasi memakai *legacy code* atau library sensitif yang hanya berjalan stabil pada versi distro Linux, `glibc`, atau konfigurasi modul *kernel* spesifik (untuk kasus modifikasi modul kernel, VM IaaS penuh wajib dipilih dibanding kontainer).
+3. **Menjalankan daemon atau layanan latar belakang tambahan:** Aplikasi butuh menjalankan beberapa proses sistem sekaligus di dalam satu mesin (misalnya menggabungkan aplikasi web dengan `cron` job sistem atau *worker* khusus) serta membutuhkan penyimpanan disk lokal yang persisten, mengingat sistem file pada PaaS umumnya bersifat sementara (*ephemeral*).
+
+## Pembagian Tugas
+
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| Niko Rajani Syahputra | 103072400167 | Melengkapi `app/app.py`, uji lokal, analisis kasus library OS (poin 3) |
+| Royul Amin |  | Deploy ke Render, bukti di `bukti/`, konfigurasi dan kendala di `JURNAL.md` |
+| Ighfir Maulana | 103072400029 | Analisis PaaS vs IaaS, tabel tanggung jawab, finalisasi `README.md` dan `JURNAL.md` |
 
 ## Struktur Submission
 

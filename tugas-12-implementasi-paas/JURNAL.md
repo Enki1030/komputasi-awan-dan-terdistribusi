@@ -11,14 +11,29 @@
   - **Instance Type:** Free ($0/month)
   - **Health Check Path (Advanced):** /health
 
+Screenshot konfigurasi: [General](bukti/Bukti%20Settings%20General.jpeg), [Build](bukti/Bukti%20Settings%20Build.jpeg), [Deploy](bukti/Bukti%20Settings%20Deploy.jpeg), [Health Check](bukti/Bukti%20Settings%20Health%20Check.jpeg).
+
 ## Kendala saat deploy
 - **Penyesuaian Root Directory & Start Command:** Aplikasi tidak berada di root repo sehingga **Root Directory** harus diarahkan ke `tugas-12-implementasi-paas/app`, dan `Start Command` bawaan Render (`gunicorn your_application.wsgi`) diganti menjadi `gunicorn app:app` agar sesuai dengan file `app.py`.
 - **Deploy dari repo bukan milik sendiri (Contributor):** Karena akun pengelola deploy berstatus contributor (bukan owner repo), saya pilih opsi **Public Git Repository** dari render agar tidak perlu membuat repo baru. Konsekuensinya, pembaruan kode dilakukan melalui *Manual Deploy → Deploy latest commit*.
 - **Verifikasi kartu & Free Tier spin down:** Render meminta verifikasi kartu dengan *temporary authorization hold* (+-$1 + PPN/kurs) untuk validasi kartu (paket tetap **Free $0/month**). Selain itu, *free instance* akan *spin down* jika tidak ada trafik sehingga akses pertama setelah idle membutuhkan +- 30–50 detik sebelum kembali berjalan.
 
+- **Salah ketik di `requirements.txt`:** Pada commit `bf37ff0`, baris `flask==3.0.3` berubah menjadi `waiitflask==3.0.3`. Aplikasi yang aktif tidak terdampak karena dibangun dari commit sebelumnya (`713e63f`), tetapi *deploy* ulang akan memakai file yang salah. Baris sudah dikembalikan, lalu diuji dengan `pip install` di `venv` baru dan `/` serta `/health` membalas 200.
+
 ## Link aplikasi aktif
 - Aplikasi utama: https://foodgo-paas-w12-kelompok-jadwalkan.onrender.com/
 - Endpoint health (/health): https://foodgo-paas-w12-kelompok-jadwalkan.onrender.com/health
+
+## Pengecekan akhir
+- 2026-12-14 15:24 WIB, dari laptop (`curl`): `/` dan `/health` membalas HTTP 200. Akses pertama sekitar 19 detik (*cold start*), akses berikutnya di bawah 1 detik.
+- 2026-12-14 16:11 WIB, dari HP: halaman utama (`/`) terbuka dan menampilkan nama kelompok serta waktu server ([screenshot](bukti/Bukti%20Akses%20dari%20HP.jpeg)).
+- 2026-12-14 16:15 WIB, dari HP: `/health` membalas `"status":"ok"` ([screenshot](bukti/Bukti%20Akses%20Health%20dari%20HP.jpeg)).
+
+## Bukti
+- Aplikasi live: [halaman utama](bukti/Bukti%20Tampilan%20Live.jpeg), [`/health`](bukti/Health.jpeg)
+- Render: [dashboard](bukti/Bukti%20Render%20Live.jpeg), [log build](bukti/Log%20Build.jpeg)
+- Uji lokal: [`/`](bukti/bukti_app.png), [`/health`](bukti/bukti_app_json.png)
+- Diskusi kelompok: [foto 1](bukti/Bukti%20diskusi%201.jpeg), [foto 2](bukti/Bukti%20diskusi%202.jpeg)
 
 ## Log Penggunaan AI (Level 2)
 
