@@ -36,6 +36,21 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
+## Hasil Analisis
+
+### 3. Bagaimana Jika Aplikasi Butuh Library Sistem Operasi Khusus?
+
+Pada platform PaaS standar (seperti Render atau PythonAnywhere), pengguna hanya memiliki kendali penuh di lapisan aplikasi—misalnya menginstal library Python lewat `pip install -r requirements.txt`. Pengguna **tidak memiliki akses `root` (`sudo`)** untuk memodifikasi sistem operasi dasar maupun menjalankan perintah tingkat sistem seperti `apt-get install`.
+
+**Apa yang terjadi jika aplikasi butuh library OS khusus?**
+* **Gagal saat proses *build* atau *runtime*:** Jika aplikasi bergantung pada library level sistem yang belum terpasang di lingkungan *buildpack* PaaS—misalnya *driver* database khusus (seperti `unixODBC` / Oracle Instant Client), pustaka C/C++ terkompilasi, *driver* GPU (CUDA), atau *binary* sistem tertentu—proses *deploy* akan gagal karena `pip` tidak bisa menginstal ketergantungan di luar ekosistem Python, atau aplikasi langsung *crash* saat dijalankan akibat *missing shared library* (`.so`).
+
+**Kapan IaaS atau Kontainer Custom (Tugas 11) Lebih Tepat Dibanding PaaS?**
+Pendekatan **IaaS** (VM penuh) atau **kontainer custom dengan `Dockerfile`** jauh lebih tepat digunakan pada kondisi berikut:
+1. **Membutuhkan instalasi paket atau driver tingkat OS:** Aplikasi wajib menginstal paket melalui *package manager* sistem (`apt`/`yum`), menyetel variabel lingkungan sistem, atau memasang *driver* pihak ketiga yang tidak disediakan secara bawaan oleh runtime PaaS.
+2. **Mengunci versi OS atau *kernel* tertentu:** Aplikasi memakai *legacy code* atau library sensitif yang hanya berjalan stabil pada versi distro Linux, `glibc`, atau konfigurasi modul *kernel* spesifik (untuk kasus modifikasi modul kernel, VM IaaS penuh wajib dipilih dibanding kontainer).
+3. **Menjalankan *daemon* atau layanan latar belakang tambahan:** Aplikasi butuh menjalankan beberapa proses sistem sekaligus di dalam satu mesin (misalnya menggabungkan aplikasi web dengan `cron` job sistem atau *worker* khusus) serta membutuhkan penyimpanan disk lokal yang persisten, mengingat sistem file pada PaaS umumnya bersifat sementara (*ephemeral*).
+
 ## Struktur Submission
 
 ```
