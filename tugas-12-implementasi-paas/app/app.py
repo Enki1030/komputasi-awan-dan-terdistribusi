@@ -9,11 +9,12 @@ from flask import Flask, jsonify
 app = Flask(__name__)
 
 NAMA_KELOMPOK = "JADWALKAN"
+WIB = datetime.timezone(datetime.timedelta(hours=7))
 
 
 @app.route("/")
 def index():
-    waktu_server = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    waktu_server = datetime.datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S")
     # TODO 1: kembalikan response yang menampilkan NAMA_KELOMPOK dan
     # waktu server saat ini (datetime.datetime.now()).
     return (
