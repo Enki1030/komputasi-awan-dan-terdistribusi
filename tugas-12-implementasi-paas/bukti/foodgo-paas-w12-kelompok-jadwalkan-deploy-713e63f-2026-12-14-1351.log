@@ -1,0 +1,80 @@
+2026-12-14T06:51:43.132154784Z ==> Cloning from https://github.com/Enki1030/komputasi-awan-dan-terdistribusi
+2026-12-14T06:51:43.133430448Z ==> Downloading cache...
+2026-12-14T06:51:43.294704894Z ==> Downloaded and extracted 1.1 MiB cache in 0s.
+2026-12-14T06:51:45.631302655Z ==> Checking out commit 713e63f1c33d5b0d0e9e6cdfcfaa4d5a297de3b6 in branch main
+2026-12-14T06:51:47.190162817Z ==> Using Python version 3.14.10 (default)
+2026-12-14T06:51:47.190171741Z ==> Docs on specifying a Python version: https://render.com/docs/python-version
+2026-12-14T06:51:47.190325414Z ==> Installing Python version 3.14.10...
+2026-12-14T06:51:51.303396402Z ==> Using Poetry version 2.1.3 (default)
+2026-12-14T06:51:51.354341515Z ==> Docs on specifying a Poetry version: https://render.com/docs/poetry-version
+2026-12-14T06:51:51.391905904Z ==> Running build command 'pip install -r requirements.txt'...
+2026-12-14T06:51:51.733507954Z Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+2026-12-14T06:51:51.734896555Z   Using cached flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-14T06:51:51.743061988Z Collecting gunicorn==22.0.0 (from -r requirements.txt (line 2))
+2026-12-14T06:51:51.7440732Z   Using cached gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+2026-12-14T06:51:51.753735357Z Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+2026-12-14T06:51:51.754760261Z   Using cached werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-14T06:51:51.760181681Z Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+2026-12-14T06:51:51.761122112Z   Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-14T06:51:51.765033707Z Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+2026-12-14T06:51:51.766011841Z   Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-14T06:51:51.772569731Z Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+2026-12-14T06:51:51.773516138Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-14T06:51:51.7769396Z Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+2026-12-14T06:51:51.777886629Z   Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-14T06:51:51.787724007Z Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 2))
+2026-12-14T06:51:51.78874908Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-14T06:51:51.823236895Z Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+2026-12-14T06:51:51.82443039Z   Using cached markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-14T06:51:51.827641261Z Using cached flask-3.0.3-py3-none-any.whl (101 kB)
+2026-12-14T06:51:51.828628714Z Using cached gunicorn-22.0.0-py3-none-any.whl (84 kB)
+2026-12-14T06:51:51.829565845Z Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-14T06:51:51.830456847Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-14T06:51:51.831449145Z Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-14T06:51:51.832349135Z Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-14T06:51:51.833252682Z Using cached markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-14T06:51:51.834182016Z Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-14T06:51:51.835155161Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-14T06:51:51.868667964Z Installing collected packages: packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, flask
+2026-12-14T06:51:52.448140719Z 
+2026-12-14T06:51:52.449482544Z Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 gunicorn-22.0.0 itsdangerous-2.2.0 packaging-26.4
+2026-12-14T06:51:52.450395888Z 
+2026-12-14T06:51:52.450402007Z [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+2026-12-14T06:51:52.450403552Z [notice] To update, run: pip install --upgrade pip
+2026-12-14T06:51:53.22756237Z ==> Uploading build...
+2026-12-14T06:51:56.452568916Z ==> Uploaded in 1.9s. Compression took 1.4s
+2026-12-14T06:51:56.45985709Z ==> Build successful 🎉
+2026-12-14T06:51:58.480785241Z ==> Deploying...
+2026-12-14T06:51:58.679954446Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-12-14T06:52:06.651178075Z ==> Running 'gunicorn app:app'
+2026-12-14T06:52:12.148110814Z [2026-12-14 06:52:12 +0000] [65] [INFO] Starting gunicorn 22.0.0
+2026-12-14T06:52:12.148411551Z [2026-12-14 06:52:12 +0000] [65] [INFO] Listening at: http://0.0.0.0:10000 (65)
+2026-12-14T06:52:12.148458552Z [2026-12-14 06:52:12 +0000] [65] [INFO] Using worker: sync
+2026-12-14T06:52:12.152064471Z [2026-12-14 06:52:12 +0000] [68] [INFO] Booting worker with pid: 68
+2026-12-14T06:52:12.545908123Z 127.0.0.1 - - [14/Dec/2026:06:52:12 +0000] "HEAD / HTTP/1.1" 200 0 "-" "Go-http-client/1.1"
+2026-12-14T06:52:13.510525424Z 10.237.27.97 - - [14/Dec/2026:06:52:13 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:13.512525738Z 10.237.27.97 - - [14/Dec/2026:06:52:13 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:14.634110763Z 127.0.0.1 - - [14/Dec/2026:06:52:14 +0000] "GET / HTTP/1.1" 200 114 "-" "Go-http-client/2.0"
+2026-12-14T06:52:14.6423907Z ==> Your service is live 🎉
+2026-12-14T06:52:14.843258171Z ==> 
+2026-12-14T06:52:14.846467454Z ==> ///////////////////////////////////////////////////////////
+2026-12-14T06:52:14.852878372Z ==> 
+2026-12-14T06:52:14.856281727Z ==> Available at your primary URL https://foodgo-paas-w12-kelompok-jadwalkan.onrender.com
+2026-12-14T06:52:14.858811381Z ==> 
+2026-12-14T06:52:14.861875817Z ==> ///////////////////////////////////////////////////////////
+2026-12-14T06:52:18.515284951Z 10.237.27.97 - - [14/Dec/2026:06:52:18 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:19.441651384Z 127.0.0.1 - - [14/Dec/2026:06:52:19 +0000] "GET / HTTP/1.1" 200 114 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+2026-12-14T06:52:23.513186268Z 10.237.27.97 - - [14/Dec/2026:06:52:23 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:28.510565014Z 10.237.27.97 - - [14/Dec/2026:06:52:28 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:28.512546627Z 10.237.27.97 - - [14/Dec/2026:06:52:28 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:33.51295657Z 10.237.27.97 - - [14/Dec/2026:06:52:33 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:38.51284329Z 10.237.27.97 - - [14/Dec/2026:06:52:38 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:43.51354164Z 10.237.27.97 - - [14/Dec/2026:06:52:43 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:48.513446164Z 10.237.27.97 - - [14/Dec/2026:06:52:48 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:53.515101672Z 10.237.27.97 - - [14/Dec/2026:06:52:53 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:57.405936346Z 127.0.0.1 - - [14/Dec/2026:06:52:57 +0000] "GET / HTTP/1.1" 200 114 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
+2026-12-14T06:52:58.510459936Z 10.237.27.97 - - [14/Dec/2026:06:52:58 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:52:58.512288887Z 10.237.27.97 - - [14/Dec/2026:06:52:58 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:53:03.512871547Z 10.237.27.97 - - [14/Dec/2026:06:53:03 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:53:08.513517624Z 10.237.27.97 - - [14/Dec/2026:06:53:08 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
+2026-12-14T06:53:13.513546855Z 10.237.27.97 - - [14/Dec/2026:06:53:13 +0000] "GET /health HTTP/1.1" 200 80 "-" "Render/1.0"
