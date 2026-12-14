@@ -8,20 +8,27 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-NAMA_KELOMPOK = "TODO: isi nama kelompok kalian"
+NAMA_KELOMPOK = "JADWALKAN"
 
 
 @app.route("/")
 def index():
+    waktu_server = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     # TODO 1: kembalikan response yang menampilkan NAMA_KELOMPOK dan
     # waktu server saat ini (datetime.datetime.now()).
-    return f"TODO: tampilkan info kelompok - {NAMA_KELOMPOK}"
+    return (
+        f"<h2>Foodgo Servive - Implementasi PAAS</h2>"
+        f"<p>Nama Kelompok: {NAMA_KELOMPOK}</p>"
+        f"<p>Waktu Server: {waktu_server}</p>"
+    )
 
 
 @app.route("/health")
 def health():
     # TODO 2: kembalikan JSON status sehat, mis. {"status": "ok", "timestamp": ...}
-    return jsonify({"status": "TODO"})
+    return jsonify({"status": "ok",
+        "kelompok": NAMA_KELOMPOK,
+        "timestamp": datetime.datetime.now().isoformat()}), 200
 
 
 if __name__ == "__main__":
