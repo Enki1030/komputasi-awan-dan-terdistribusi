@@ -123,7 +123,7 @@ Pendekatan **IaaS** (VM penuh) atau **kontainer custom dengan `Dockerfile`** jau
 | Nama | NIM | Kontribusi |
 |---|---|---|
 | Niko Rajani Syahputra | 103072400167 | Melengkapi `app/app.py`, uji lokal, analisis kasus library OS (poin 3) |
-| Royul Amin |  | Deploy ke Render, bukti di `bukti/`, konfigurasi dan kendala di `JURNAL.md` |
+| Royul Amin | 103072400159 | Deploy ke Render, bukti di `bukti/`, konfigurasi dan kendala di `JURNAL.md` |
 | Ighfir Maulana | 103072400029 | Analisis PaaS vs IaaS, tabel tanggung jawab, finalisasi `README.md` dan `JURNAL.md` |
 
 ## Struktur Submission
