@@ -10,9 +10,17 @@
 
 ## Factor II — Dependencies
 
-**Temuan:** [dependency apa yang dipakai tapi tidak dideklarasikan/dikunci versinya?]
+**Temuan:** Aplikasi mengimpor pustaka luar (`requests`) di dalam `bad_app.py` untuk memanggil API eksternal lewat `requests.post(...)`, tapi tidak ada file deklarasi dependency (`requirements.txt`) sama sekali di folder `app/`. Versi paketnya juga tidak dicatat atau dikunci di mana pun. Artinya, kode ini mengasumsikan `requests` sudah pasti terpasang di sistem tujuan. Begitu dipindahkan ke server baru atau `venv` kosong, aplikasi langsung gagal jalan (`ModuleNotFoundError`). Kalaupun diinstal manual pakai `pip install requests` tanpa versi terkunci, perbedaan versi antara laptop developer dan server produksi bisa memicu perubahan perilaku atau error yang susah dilacak.
 
-**Perbaikan:** [tunjukkan isi `requirements.txt` yang kalian buat, dengan versi terkunci]
+**Perbaikan:** Membuat `app/requirements.txt` memakai hasil `pip freeze` dari `venv` baru yang masih kosong supaya `requests` dan seluruh *sub-dependency*-nya terkunci di versi spesifik (`==`). Pustaka bawaan Python yang dipakai saat perbaikan (`os`, `sys`, `logging`) sengaja tidak dimasukkan karena sudah tersedia langsung di runtime Python.
+
+```text
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+requests==2.34.2
+urllib3==2.8.1
+```
 
 ## Factor III — Config
 
@@ -29,8 +37,9 @@
 4. Menyediakan `app/.env.example` berisi daftar nama variabel dengan isi palsu untuk panduan konfigurasi lokal untuk tim.
 5. Memastikan file `.env` (yang nilainya asli) masuk ke `.gitignore` agar tidak ter-commit ke repo, sedangkan `app/.env.example` tidak perlu.
 
-**Temuan 2:** [path lokal apa yang hardcoded?]
-**Perbaikan 2:** [...]
+**Temuan 2:** Variabel `LOG_PATH` ditulis *hardcoded* memakai path absolut milik laptop satu developer: `"/Users/developer-a/foodgo/logs/app.log"`. Selain mengunci lokasi file ke mesin macOS tertentu, cara ini juga memaksa aplikasi menulis log langsung ke *filesystem* lokal. Ketika dijalankan di Windows, Linux, atau server container, direktori `/Users/developer-a/...` tidak ada sehingga `catat_log()` langsung gagal (`FileNotFoundError`). Di lingkungan SaaS/PaaS yang disk lokalnya bersifat sementara (*ephemeral*) dan berjalan dalam banyak replika, log di file lokal juga gampang hilang saat container di-restart dan susah dikumpulkan di satu tempat.
+
+**Perbaikan 2:** Menghapus path lokal *hardcoded* dan mengganti mekanisme logging di `fixed_app.py` memakai modul bawaan `logging`. Secara default, log diarahkan ke `stdout` lewat `StreamHandler(sys.stdout)` sehingga tidak tergantung pada folder lokal mana pun dan bisa langsung ditangkap oleh platform hosting/container. Jika sewaktu-waktu tetap butuh simpan log ke file (misalnya saat tes lokal), lokasinya dibaca dari environment variable `LOG_PATH` (dan level log dari `LOG_LEVEL`) dengan pembuatan folder induk otomatis jika belum ada—tanpa pernah menanam path mesin developer di dalam kode.
 
 
 ## Ringkasan Perubahan di `fixed_app.py`
