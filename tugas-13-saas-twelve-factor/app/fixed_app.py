@@ -20,11 +20,49 @@ REQUIRED_ENV_VARS = (
     "PAYMENT_NOTIFY_URL",
 )
 
-logger = logging.getLogger("foodgo")
-handler = logging.StreamHandler(sys.stdout)
-handler.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
-logger.addHandler(handler)
-logger.setLevel(logging.INFO)
+ALLOWED_LOG_LEVELS = {
+    "DEBUG": logging.DEBUG,
+    "INFO": logging.INFO,
+    "WARNING": logging.WARNING,
+    "ERROR": logging.ERROR,
+    "CRITICAL": logging.CRITICAL,
+}
+
+
+def setup_logger():
+    logger = logging.getLogger("foodgo")
+    raw_level = os.getenv("LOG_LEVEL", "").strip().upper() or "INFO"
+    level = ALLOWED_LOG_LEVELS.get(raw_level, logging.INFO)
+    logger.setLevel(level)
+
+    if not logger.handlers:
+        formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
+
+        # Log normal (DEBUG - WARNING) ke stdout
+        stdout_handler = logging.StreamHandler(sys.stdout)
+        stdout_handler.setLevel(logging.DEBUG)
+        stdout_handler.addFilter(lambda record: record.levelno < logging.ERROR)
+        stdout_handler.setFormatter(formatter)
+
+        # Log error (ERROR - CRITICAL) ke stderr
+        stderr_handler = logging.StreamHandler(sys.stderr)
+        stderr_handler.setLevel(logging.ERROR)
+        stderr_handler.setFormatter(formatter)
+
+        logger.addHandler(stdout_handler)
+        logger.addHandler(stderr_handler)
+        logger.propagate = False
+
+    if raw_level not in ALLOWED_LOG_LEVELS:
+        logger.warning(
+            "Nilai LOG_LEVEL '%s' tidak valid, menggunakan default INFO.",
+            raw_level,
+        )
+
+    return logger
+
+
+logger = setup_logger()
 
 def load_config():
     config = {}
