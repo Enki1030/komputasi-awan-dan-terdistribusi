@@ -31,7 +31,7 @@ urllib3==2.8.1
 4. `Kredensiial Bocor dari Output`, **print(f"Menghubungkan ke database: {DATABASE_URL}")** ikut memprint seluruh `DATABASE_URL` termasuk password ke log.
 
 **Perbaikan 1:**
-1. Memindahkan `DATABASE_URL`, `PAYMENT_API_KEY`, dan `PAYMENT_NOTIFY_URL` ke **environment variable** (.env) dan membacanya di `app/fixed_app.py` menggunakan `os.getenv()`.
+1. Memindahkan `DATABASE_URL`, `PAYMENT_API_KEY`, dan `PAYMENT_NOTIFY_URL` ke **environment variable** (.env) dan membacanya di app/fixed_app.py menggunakan os.getenv() (nilai lokal diset di terminal atau lewat platform; file .env tidak dibaca otomatis karena tidak memakai python-dotenv).
 2. Menambahkan pengecekan saat aplikasi dijalankan, jika ada environment variable wajib yang belum diisi atau kosong, aplikasi  berhenti dengan pesan error variabel belum lengkap.
 3. Tidak lagi mencetak nilai mentah `DATABASE_URL` ke terminal/log agar password dan user tidak bocor.
 4. Menyediakan `app/.env.example` berisi daftar nama variabel dengan isi palsu untuk panduan konfigurasi lokal untuk tim.
