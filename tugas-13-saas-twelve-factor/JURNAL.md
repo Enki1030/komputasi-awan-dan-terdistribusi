@@ -29,3 +29,4 @@ Repo di-clone ke folder baru (commit `1b9cf06`), lalu kedua aplikasi dijalankan 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
 | 24-12-2026 | Gemini | Buatkan pembagian tugas 13 untuk 3 orang | Dibagi per faktor: dependencies, config, serta codebase dan dokumentasi | Dipakai sebagai pembagian kerja kelompok |
+| 28-12-2026 | Gemini | Jelaskan Twelve-Factor App itu apa saja secara singkat yang langsung bikin paham | Penjelasan ringkas 12 prinsip Twelve-Factor App (Codebase, Dependencies, Config, Backing Services, Build/Release/Run, Processes, Port Binding, Concurrency, Disposability, Dev/Prod Parity, Logs, Admin Processes)| Dipakai sebagai pemahaman dasar untuk melakukan audit `bad_app.py` dan menyusun penjelasan di laporan audit |
