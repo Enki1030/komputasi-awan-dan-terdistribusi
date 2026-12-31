@@ -22,6 +22,10 @@ Repo di-clone ke folder baru (commit `1b9cf06`), lalu kedua aplikasi dijalankan 
 | `python bad_app.py` | Password database tercetak ke layar, lalu gagal dengan `FileNotFoundError` karena folder log tidak ada |
 | `python fixed_app.py` tanpa environment variable | Berhenti dan menyebutkan tiga variabel yang belum diisi |
 
+## BUKTI PERTEMUAN KAMI KELOMPOK JADWALKAN SECARA DARING DISCORD
+![](../tugas-13-saas-twelve-factor/bukti/Bukti_Diskusi1.jpeg)
+![](../tugas-13-saas-twelve-factor/bukti/Bukti_Diskusi2.jpeg)
+
 ## Log Penggunaan AI (Level 2)
 
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
