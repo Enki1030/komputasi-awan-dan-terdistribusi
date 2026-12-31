@@ -42,6 +42,16 @@ Tulis di `README.md`:
 2. Kaitkan dengan `.gitignore` — jelaskan kenapa file `.env` (berisi config asli, ingat Tugas 13) **tidak boleh** ikut ter-commit, dan bagaimana `.gitignore` mencegah ini (lihat contoh di `.gitignore` folder ini).
 3. Jelaskan konsep **least privilege** dalam IAM — kenapa access key sebaiknya dibatasi izinnya (mis. hanya bisa baca, tidak bisa hapus) dibanding memberi akses penuh (admin/root) ke semua service.
 
+### Hasil Analisis Kami
+1.
+
+2. **Fungsi `.gitignore` dan alasan file .env tidak boleh tercommit:** 
+File .env digunakan untuk menyimpan API/kredensial/token sensitif/penting yang bersifat rahasia contohnya `PAYMENT_API_KEY`, `DATABASE_URL`, `DATABASE_PASSWORD`, `DATABASE_PORT`, `DATABASE_NAME` dan lain-lain. File ini tidak boleh tercommit ke repository baik private apalagi public karena riwayat commit itu permanen tersimpan. Bot scraper atau scanner yang memantau repo-repo public bisa mengambil kredensial yang bocor dengan cepat, bahkan jika file .env dihapus/didaftarkan ke .gitignore pada commit berikutnya, file .env sebelumnya tetap ada di log commit sebelumnya dan masih bisa diakses dan beresiko, itulah alasannya.
+<br>
+File .gitignore itu sangat penting karena digunakan untuk mencegah Git untuk memasukkan file/folder yang kita tidak ingin untuk push ke github/repositori kita ke tahap staging(git add) maupun git commit, sehingga file/folder itu tetap berada di lokal dan aman dari push. Pada contoh .gitignore di folder tugas w14 ini, pola .env, *.pem, dan *.key sudah didaftarkan sehingga file konfigurasi berisi kredensial asli dan berkas kunci kriptografi tetap aman berada di mesin lokal mahasiswa/kamu. Sebagai gantinya, repositori hanya menyimpan file template .env.example yang berisi nama variabel tanpa nilai rahasia asli untuk panduan bagi anggota tim lain pada repositori. Tetapi perlu diketahui kalau .gitignore hanya mencegah file baru yang belum pernah dilacak (untracked) agar tidak ikut ter-commit; jika file rahasia sudah terlanjur di-commit sebelumnya, .gitignore tidak akan menghapusnya dari riwayat repositori.
+
+3.
+
 ## Struktur Submission
 
 ```
