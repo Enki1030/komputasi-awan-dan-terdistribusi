@@ -24,6 +24,52 @@ Tanpa memberi tahu semua jawabannya (kalian yang harus menemukan), berikut kateg
 - Dependency yang diimpor tapi tidak dicantumkan versinya di manapun (atau tidak ada `requirements.txt` sama sekali).
 - Asumsi path file lokal (mis. `/Users/nama-developer/...`) yang tidak akan ada di server lain.
 
+## Hasil Audit
+
+Laporan lengkap ada di [`AUDIT-TEMPLATE.md`](AUDIT-TEMPLATE.md).
+
+### Ringkasan Temuan dan Perbaikan
+
+| Faktor | Pelanggaran di `bad_app.py` | Dampak | Perbaikan |
+|---|---|---|---|
+| I. Codebase | Nilai khusus satu lingkungan dan satu developer tertanam di kode | Kode harus diedit untuk tiap deploy, dan rahasia ikut masuk riwayat Git | Satu `fixed_app.py` untuk semua lingkungan, `.env` tidak dilacak Git |
+| II. Dependencies | `requests` diimpor tanpa `requirements.txt` | `ModuleNotFoundError` di `venv` kosong | `app/requirements.txt` dengan semua versi terkunci (`==`) |
+| III. Config (kredensial dan endpoint) | `DATABASE_URL`, `PAYMENT_API_KEY`, dan URL payment gateway ditulis di kode. Password ikut tercetak ke layar | Kredensial bocor lewat repo dan log | Dibaca dari environment variable, aplikasi berhenti jika ada yang kosong, dan password tidak dicetak |
+| III. Config (path lokal) | Log ditulis ke `/Users/developer-a/...` | `FileNotFoundError` di komputer lain | Log dikirim ke `stdout` dan `stderr` |
+
+Kami juga mengaudit alur kerja Git kelompok sendiri. Masalah utamanya adalah perubahan yang masuk ke `main` tanpa pull request, dan kesalahan ketik di `requirements.txt` Tugas 12 yang sempat ikut masuk. Rinciannya ada di bagian Factor I pada laporan.
+
+### Environment Variable yang Dipakai `fixed_app.py`
+
+| Variabel | Wajib | Keterangan |
+|---|---|---|
+| `DATABASE_URL` | Ya | Alamat koneksi database |
+| `PAYMENT_API_KEY` | Ya | Kunci API payment gateway |
+| `PAYMENT_NOTIFY_URL` | Ya | Endpoint notifikasi pembayaran |
+| `LOG_LEVEL` | Tidak | `DEBUG`, `INFO` (bawaan), `WARNING`, `ERROR`, atau `CRITICAL` |
+
+File `.env` tidak dibaca otomatis. `.env.example` hanya menjadi acuan nama variabel yang harus diisi. Aplikasi ini juga tidak benar-benar terhubung ke database, karena fokus tugasnya adalah audit config.
+
+### Bukti
+
+| Bukti | Isi |
+|---|---|
+| [Virtual environment aktif](bukti/bukti_2.jpg) | Terminal di folder `app` dengan `venv_test` aktif |
+| [Instalasi dependensi](bukti/bukti_1.jpg) | `pip install -r requirements.txt` di `venv` |
+| [Kode sebelum perbaikan](bukti/bukti_3%28kode%20bad%29.jpg) | Isi `bad_app.py` |
+| [Env kosong](bukti/env%20kosong.png) | Aplikasi berhenti dan menyebutkan variabel yang kurang |
+| [Env terisi](bukti/env%20terisi%20lewat%20terminal.png) | Aplikasi berjalan dan keluarannya tidak menampilkan password. Nilai contoh hanya terlihat di perintah `set` |
+| [Uji dari clone baru](bukti/uji%20clone%20baru.png) | `bad_app.py` gagal karena path log, `fixed_app.py` meminta environment variable diisi |
+| [Riwayat commit](bukti/riwayat%20commit.png) | 10 commit terakhir di `main` saat audit, beserta posisi branch dan tag |
+
+### Pembagian Tugas
+
+| Nama | NIM | Kontribusi |
+|---|---|---|
+| Niko Rajani Syahputra | 103072400167 | Factor II, `requirements.txt`, uji `venv`, pemisahan log `stdout`/`stderr` dan `LOG_LEVEL` di `fixed_app.py`, Factor III Temuan 2 |
+| Royul Amin | 103072400159 | Factor III Temuan 1, versi awal `fixed_app.py` (config, pemeriksaan variabel, log ke `stdout`), `.env.example`, `.venv` di `.gitignore`, uji env kosong dan terisi |
+| Ighfir Maulana | 103072400029 | Factor I, alasan memakai environment variable, ringkasan perubahan, `README.md`, `JURNAL.md`, uji dari clone baru |
+
 ## Struktur Submission
 
 ```
