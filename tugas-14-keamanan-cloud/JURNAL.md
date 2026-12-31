@@ -17,4 +17,4 @@ Sebagai langkah tindak lanjut, karena temuan Gitleaks hanyalah data dummy buatan
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 2026-12-31 | Gemini | Apakah scan reposotory github pakai Gitleaks itu aman dan kenapa scanner ini kucoba hanya bisa menemukan key tapi kalau bentuknya link kayak link db atau link path, link api itu ga kedetect, apakah emang bawaannya cuma detect yang bentuknya API random gitu? | Gitleaks berjalan sepenuhnya lokal sehingga tidak mengirim data repo keluar. Rule bawaannya berbasis regex dan entropi untuk format token/key yang umum (seperti prefix `sk_live_` milik Stripe), sehingga *connection string* DB dengan password biasa atau URL/path generik bisa saja lolos (*false negative*). | Memeriksa manual file `bad_app.py`, lalu menulis ulang hasil temuan dan catatan keterbatasan Gitleaks dengan di bagian "Hasil scan Gitleaks" pada JURNAL.md. |
