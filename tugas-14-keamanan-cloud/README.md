@@ -50,7 +50,8 @@ File .env digunakan untuk menyimpan API/kredensial/token sensitif/penting yang b
 <br>
 File .gitignore itu sangat penting karena digunakan untuk mencegah Git untuk memasukkan file/folder yang kita tidak ingin untuk push ke github/repositori kita ke tahap staging(git add) maupun git commit, sehingga file/folder itu tetap berada di lokal dan aman dari push. Pada contoh .gitignore di folder tugas w14 ini, pola .env, *.pem, dan *.key sudah didaftarkan sehingga file konfigurasi berisi kredensial asli dan berkas kunci kriptografi tetap aman berada di mesin lokal mahasiswa/kamu. Sebagai gantinya, repositori hanya menyimpan file template .env.example yang berisi nama variabel tanpa nilai rahasia asli untuk panduan bagi anggota tim lain pada repositori. Tetapi perlu diketahui kalau .gitignore hanya mencegah file baru yang belum pernah dilacak (untracked) agar tidak ikut ter-commit; jika file rahasia sudah terlanjur di-commit sebelumnya, .gitignore tidak akan menghapusnya dari riwayat repositori.
 
-3.
+3. **Konsep Least Privilege dalam IAM:**
+
 
 ## Struktur Submission
 
